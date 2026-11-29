@@ -1,34 +1,44 @@
-import { useState} from "react";
+import { useState } from "react";
+import { useNavigate } from "react-router-dom";
 
 export default function Login(){
+    const navigate = useNavigate();
     const [username, setUser] = useState("")
     const [password, setPw] = useState("")
     const [error, setError] = useState("")
 
     async function handleLogin() {
-    const response = await fetch("http://localhost:5000/login", {
-        method: "POST",
-        credentials: "include",
-        headers: {
-            "Content-Type": "application/json"
-        },
-        body: JSON.stringify({
-            username,
-            password
-        }),
-    });
+    try {
+        console.log("Login clicked");
 
-    const data = await response.json();
+        const response = await fetch("http://localhost:5000/login", {
+            method: "POST",
+            credentials: "include",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+                username,
+                password
+            }),
+        });
 
-    if (!response.ok) {
-        setError(data.message);
-        return;
+        const data = await response.json();
+
+        if (!response.ok) {
+            setError(data.message);
+            return;
+        }
+
+        setError("");
+        console.log("Navigating to profile...");
+        navigate("/profile");
+
+    } catch (error) {
+        console.error("Login error:", error);
+        setError("Could not connect to the server.");
     }
-
-    setError("");
-    console.log(data.message);
 }
-
     return (
         <div>
             <a href={"/"}>Escape hatch placeholder</a>

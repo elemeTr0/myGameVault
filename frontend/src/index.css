@@ -28,7 +28,7 @@ body {
 }
 
 #viewport {
-    padding: 30px;
+    padding: 2em;
 }
 
 .displayGames {
@@ -90,4 +90,116 @@ body {
 .gameCard .rating {
     color: var(--accent);
     font-weight: 700;
+}
+
+.profileViewport {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    min-height: 96vh;
+    padding: 2em;
+    box-sizing: border-box;
+}
+
+.profileInfo {
+    background: var(--bg-card);
+    color: var(--text-primary);
+    border: 1px solid var(--border);
+    border-radius: var(--card-radius);
+    overflow: hidden;
+    padding: 2em;
+    display: flex;
+    margin-bottom: 2em;
+}
+
+.profileInfo h1{
+    margin: 0;
+}
+
+.profileInfo img{
+    width: 10rem;
+    margin-right: 5em;
+}
+
+.profileContent{
+    display: flex;
+    flex: 1;
+    background-color: cyan;
+    border-radius: var(--card-radius);
+    border: 1px solid var(--border);
+    background: var(--bg-main);
+    width: 100%;
+
+}
+#sideBar{
+    background: var(--bg-card);
+    color: var(--text-primary);
+    border: 1px solid var(--border);
+    border-radius: var(--card-radius);
+    overflow: hidden;
+    padding: 2em;
+    display: flex;
+    margin-left: auto;
+    width: 20em;
+    align-self: stretch;
+}
+
+#nav {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    gap: 1.5em;
+    margin-bottom: 2em;
+}
+
+#nav input {
+    flex: 1;
+    min-width: 0;
+    background: var(--bg-card);
+    color: var(--text-primary);
+    border: 1px solid var(--border);
+    border-radius: var(--card-radius);
+    padding: 0.9em 1.2em;
+    font-size: 1rem;
+    outline: none;
+    transition: var(--transition);
+}
+
+#nav input:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 8px var(--accent-glow);
+}
+
+#nav input::placeholder {
+    color: var(--text-secondary);
+}
+
+.navButtons {
+    display: flex;
+    align-items: center;
+    gap: 0.8em;
+    flex-shrink: 0;
+}
+
+.navButtons button {
+    background: var(--bg-card);
+    color: var(--text-primary);
+    border: 1px solid var(--border);
+    border-radius: var(--card-radius);
+    padding: 0.9em 1.5em;
+    font-size: 0.95rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.navButtons button:hover {
+    background: var(--bg-card-hover);
+    border-color: var(--border-hover);
+    color: var(--accent);
+    transform: translateY(-2px);
+}
+
+.navButtons button:active {
+    transform: translateY(0);
 }

@@ -12,9 +12,7 @@ type CatalogProp = {
     games: Game[];
 };
 
-type CardProp = {
-    game: Game;
-};
+import Card from "./Card"
 
 export default function Catalog({ games }: CatalogProp) {
 
@@ -30,28 +28,5 @@ export default function Catalog({ games }: CatalogProp) {
             ))}
         </div>
         </>
-    );
-}
-
-export function Card({ game }: CardProp) {
-
-    const rating = Math.ceil(Number(game.rating))/20
-    console.log(game.name + rating)
-
-    return (
-        <div className="gameCard">
-{game.cover?.image_id ? (
-    <img
-        src={`https://images.igdb.com/igdb/image/upload/t_cover_big/${game.cover.image_id}.jpg`}
-        alt={game.name}
-    />
-) : (
-    <div className="no-cover">No cover available</div>
-)}        
-<div className="gameCardInfo">
-<h2>{game.name}</h2>
-        <p  className="rating">⭐ {rating.toFixed(1)}</p>
-        </div>
-        </div>
     );
 }

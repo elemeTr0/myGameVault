@@ -5,6 +5,8 @@ import { useNavigate } from "react-router-dom";
 function Home() {
     const [games, setGames] = useState([]);
     const [search, setSearch] = useState("");
+    const [authenticated, setAuthenticated] = useState(false);
+    const [authChecked, setAuthChecked] = useState(false);
     const nav = useNavigate();
 
     useEffect(() => {
@@ -22,24 +24,52 @@ function Home() {
         return () => clearTimeout(timeout);
     }, [search]);
 
+    useEffect(() => {
+        async function checkAuth() {
+            try {
+                const response = await fetch("http://localhost:5000/profile", {
+                    credentials: "include",
+                });
+
+                setAuthenticated(response.ok);
+            } catch (error) {
+                console.error(error);
+                setAuthenticated(false);
+            } finally {
+                setAuthChecked(true);
+            }
+        }
+
+        checkAuth();
+    }, []);
+
     return (
         <div id="viewport">
-            <nav>
-                <button onClick={() => nav("/login")}>
-                    Sign In
-                </button>
+            <nav id="nav">
+                <input
+                    id="search"
+                    type="text"
+                    placeholder="Search games..."
+                    value={search}
+                    onChange={(e) => setSearch(e.target.value)}
+                />
 
-                <button onClick={() => nav("/signup")}>
-                    Sign Up
-                </button>
+                <div className="navButtons">
+                    {authChecked &&
+                        (authenticated ? (
+                            <button onClick={() => nav("/profile")}>Me</button>
+                        ) : (
+                            <>
+                                <button onClick={() => nav("/login")}>
+                                    Sign In
+                                </button>
+                                <button onClick={() => nav("/signup")}>
+                                    Sign Up
+                                </button>
+                            </>
+                        ))}
+                </div>
             </nav>
-            <input
-                id="search"
-                type="text"
-                placeholder="Search for a game title"
-                value={search}
-                onChange={(e) => setSearch(e.target.value)}
-            />
 
             <Catalog games={games} />
         </div>

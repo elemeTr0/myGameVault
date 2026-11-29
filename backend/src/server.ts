@@ -5,6 +5,7 @@ import gameRoutes from "../routes/gameRoutes.js";
 import loginRoute from "../routes/login.js";
 import signupRoute from "../routes/signup.js";
 import profileRoute from "../routes/profile.js"
+import logoutRoute from "../routes/logout.js";
 import pool from "./db.js"
 import session from "express-session";
 
@@ -12,7 +13,10 @@ dotenv.config();
 
 const app = express();
 
-app.use(cors());
+app.use(cors({
+    origin: "http://localhost:5173",
+    credentials: true
+}));
 app.use(express.json());
 
 app.use(session({
@@ -29,6 +33,7 @@ app.use(session({
 
 app.use("/", gameRoutes);
 app.use("/login", loginRoute)
+app.use("/logout", logoutRoute);
 app.use("/signup", signupRoute)
 app.use("/profile", profileRoute)
 
