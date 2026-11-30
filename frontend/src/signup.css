@@ -1,0 +1,27 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&display=swap');
+
+
+.signup-card {
+    max-width: 450px;
+    padding: 35px 40px;
+}
+
+.signup-card .auth-header {
+    margin-bottom: 25px;
+}
+
+.signup-card .auth-header > p:first-of-type {
+    margin-bottom: 25px;
+}
+
+
+.signup-card .input-group {
+    margin-bottom: 17px;
+}
+
+@media (max-width: 500px) {
+    .signup-card {
+        padding: 30px 22px;
+    }
+}

@@ -120,7 +120,9 @@ body {
     width: 10rem;
     margin-right: 5em;
 }
-
+.profileContent h1{
+    padding-left: 1em;
+}
 .profileContent{
     display: flex;
     flex: 1;
