@@ -1,6 +1,4 @@
 
-import { useState } from "react";
-
 type Game = {
     id: number;
     name: string;
@@ -18,10 +16,33 @@ type CardProps = {
 };
 
 export default function Card({ game, openMenu, setOpenMenu }: CardProps) {
-    const [status, setStatus] = useState("");
 
     const isOpen = openMenu === game.id;
     const rating = game.rating / 20;
+
+    async function updateStatus(newStatus: string) {
+    try {
+        const response = await fetch("http://localhost:5000/user-games", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json",
+            },
+            credentials: "include",
+            body: JSON.stringify({
+                gameId: game.id,
+                status: newStatus.toLowerCase().replaceAll(" ", "_")
+            })
+        });
+
+        if (!response.ok) {
+            throw new Error("Failed to update game status");
+        }
+        setOpenMenu(null);
+
+    } catch (error) {
+        console.error(error);
+    }
+}
 
     return (
         <div className="gameCard">
@@ -39,42 +60,37 @@ export default function Card({ game, openMenu, setOpenMenu }: CardProps) {
 
                 <div className="gameCardBottom">
                     <p className="rating">⭐ {rating.toFixed(1)}</p>
-
-                    {status && (
-                        <span className="gameStatus">{status}</span>
-                    )}
                 </div>
             </div>
             <div className="gameMenu">
-                        <button
-                            className="menuButton"
-                            onClick={(e) => {
-                                e.stopPropagation();
-                                setOpenMenu(isOpen ? null : game.id);
-                            }}
-                        >
-                            ⋮
-                        </button>
+                <button
+                    className="menuButton"
+                    onClick={(e) => {
+                        e.stopPropagation();
+                        setOpenMenu(isOpen ? null : game.id);
+                    }}
+                >
+                    ⋮
+                </button>
 
-                        {isOpen && (
-                            <div
-                                className="gameDropdown"
-                                onClick={e => e.stopPropagation()}
-                            >
-                                {["Finished", "Dropped", "Want To Play"].map(option => (
-                                    <button
-                                        key={option}
-                                        onClick={() => {
-                                            setStatus(option);
-                                            setOpenMenu(null);
-                                        }}
-                                    >
-                                        {option}
-                                    </button>
-                                ))}
-                            </div>
+                {isOpen && (
+                    <div
+                        className="gameDropdown"
+                        onClick={(e) => e.stopPropagation()}
+                    >
+                        {["Finished", "Dropped", "Want To Play"].map(
+                            (option) => (
+                                <button
+                                    key={option}
+                                    onClick={() => updateStatus(option)}
+                                >
+                                    {option}
+                                </button>
+                            ),
                         )}
                     </div>
+                )}
+            </div>
         </div>
     );
 }

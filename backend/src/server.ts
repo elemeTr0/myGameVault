@@ -6,6 +6,8 @@ import loginRoute from "../routes/login.js";
 import signupRoute from "../routes/signup.js";
 import profileRoute from "../routes/profile.js"
 import logoutRoute from "../routes/logout.js";
+import userGames from "../routes/userGames.js";
+
 import pool from "./db.js"
 import session from "express-session";
 
@@ -36,6 +38,7 @@ app.use("/login", loginRoute)
 app.use("/logout", logoutRoute);
 app.use("/signup", signupRoute)
 app.use("/profile", profileRoute)
+app.use("/user-games", userGames);
 
 
 

@@ -1,0 +1,250 @@
+
+.profileViewport {
+    min-height: 100vh;
+    padding: 2rem 4%;
+    box-sizing: border-box;
+    background: var(--bg-main);
+    color: var(--text-primary);
+}
+
+/* Profile header */
+.profileInfo {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    padding: 1.5rem 2rem;
+    margin-bottom: 2rem;
+    background: linear-gradient(120deg, #191724, #15151E);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+}
+
+.profileInfo img {
+    width: 5rem;
+    height: 5rem;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 2px solid var(--accent);
+    margin: 0;
+}
+
+.profileInfo h1 {
+    margin: 0 0 0.35rem;
+    font-size: 1.8rem;
+    font-weight: 700;
+}
+
+.profileInfo p {
+    margin: 0 0 0.5rem;
+    color: #92909f;
+    font-size: 0.95rem;
+}
+
+.profileInfo a {
+    color: #f87171 !important;
+    font-size: 0.9rem;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.profileInfo a:hover {
+    color: #ff9999 !important;
+    text-decoration: underline;
+}
+
+/* Main library area */
+.profileContent {
+    display: flex;
+    width: 100%;
+    min-height: 65vh;
+    box-sizing: border-box;
+    background: transparent;
+    border: none;
+}
+
+#favGames {
+    flex: 1;
+    min-width: 0;
+    padding: 0;
+}
+
+/* Status selector */
+#favGames select {
+    appearance: none;
+    padding: 0.75rem 2.8rem 0.75rem 1rem;
+    background-color: var(--bg-card);
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23A78BFA' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 12px center;
+    color: var(--accent);
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 1.05rem;
+    font-weight: 600;
+    cursor: pointer;
+    outline: none;
+    transition: 0.2s ease;
+    margin-bottom: 1.5rem;
+}
+
+#favGames select:hover,
+#favGames select:focus {
+    border-color: var(--accent);
+    background-color: var(--bg-card-hover);
+}
+
+#favGames option {
+    background: var(--bg-card);
+    color: white;
+}
+
+/* Game grid */
+.profileGames {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(175px, 1fr));
+    gap: 1.5rem;
+}
+
+.profileGames .gameCard {
+    width: 100%;
+    min-width: 0;
+    overflow: hidden;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.profileGames .gameCard:hover {
+    transform: translateY(-4px);
+    border-color: var(--accent);
+    box-shadow: 0 8px 25px rgba(124, 58, 237, 0.12);
+}
+
+.profileGames .gameCard img {
+    display: block;
+    width: 100%;
+    height: 245px;
+    object-fit: cover;
+}
+
+.profileGames .gameCardInfo {
+    padding: 0.9rem;
+}
+
+.profileGames .gameCardInfo h2 {
+    margin: 0 0 0.6rem;
+    font-size: 1.05rem;
+    line-height: 1.3;
+    color: var(--text-primary);
+}
+
+.profileGames .rating {
+    margin: 0;
+    color: #f5c451;
+    font-size: 0.95rem;
+}
+
+.no-cover {
+    height: 245px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: #888;
+    background: #20202b;
+    font-size: 0.9rem;
+}
+
+#sideBar {
+    display: flex;
+    flex-direction: column;
+    gap: 1.2rem;
+    width: 280px;
+    flex-shrink: 0;
+    padding: 1rem;
+    margin-left: 1.5rem;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--card-radius);
+}
+
+#sideBar {
+    display: flex;
+    flex-direction: column;
+    gap: 1.2rem;
+    width: 280px;
+    flex-shrink: 0;
+    padding: 1rem;
+    margin-left: 1.5rem;
+    box-sizing: border-box;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--card-radius);
+}
+
+#sideBar section {
+    padding: 1rem;
+    background: var(--bg-main);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+}
+
+#sideBar h2 {
+    margin: 0 0 1rem;
+    font-size: 1.2rem;
+    color: var(--accent);
+}
+
+.statItem {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.6rem 0;
+    border-bottom: 1px solid var(--border);
+}
+
+.statItem:last-child {
+    border-bottom: none;
+}
+
+.statItem span,
+#sideBar p {
+    color: var(--text-secondary);
+}
+
+.statItem strong {
+    color: var(--text-primary);
+}
+
+
+@media (max-width: 700px) {
+    .profileViewport {
+        padding: 1.2rem;
+    }
+
+    .profileInfo {
+        padding: 1.2rem;
+        gap: 1rem;
+    }
+
+    .profileInfo img {
+        width: 4rem;
+        height: 4rem;
+    }
+
+    .profileInfo h1 {
+        font-size: 1.4rem;
+    }
+
+    .profileGames {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 0.8rem;
+    }
+
+    .profileGames .gameCard img,
+    .no-cover {
+        height: 190px;
+    }
+}
