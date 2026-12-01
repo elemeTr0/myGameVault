@@ -1,5 +1,7 @@
 @import url('https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&display=swap');
 
+/* ---------- Variables ---------- */
+
 :root {
     --bg-main: #0B0B10;
     --bg-card: #15151E;
@@ -9,7 +11,6 @@
     --border-hover: #A78BFA;
 
     --accent: #A78BFA;
-    --accent-hover: #7C3AED;
     --accent-glow: rgba(167, 139, 250, 0.15);
 
     --text-primary: #F1F0F5;
@@ -18,6 +19,8 @@
     --card-radius: 12px;
     --transition: 0.2s ease;
 }
+
+/* ---------- Base ---------- */
 
 body {
     background-color: var(--bg-main);
@@ -31,127 +34,13 @@ body {
     padding: 2em;
 }
 
-.displayGames {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, 15rem);
-    justify-content: space-between;
-    gap: 1em;
-}
-
-.gameCard {
-    background: var(--bg-card);
-    color: var(--text-primary);
-    width: 15rem;
-    border: 1px solid var(--border);
-    border-radius: var(--card-radius);
-    overflow: hidden;
-
-    display: flex;
-    flex-direction: column;
-
-    transition: transform var(--transition),
-                border-color var(--transition),
-                background var(--transition);
-}
-
-.gameCard:hover {
-    transform: translateY(-5px);
-    border-color: var(--border-hover);
-    background: var(--bg-card-hover);
-    box-shadow: 0 8px 25px var(--accent-glow);
-}
-
-.gameCard img {
-    width: 100%;
-    height: 12rem;
-    object-fit: cover;
-}
-
-.gameCard h2 {
-    font-size: 1.4rem;
-    font-weight: 700;
-    margin: 0;
-    color: var(--text-primary);
-}
-
-.gameCard p {
-    font-size: 1rem;
-    color: var(--text-secondary);
-    margin: 0;
-}
-
-.gameCardInfo {
-    padding: 0.8rem 1rem;
-    display: flex;
-    flex-direction: column;
-    gap: 0.3rem;
-}
-
-.gameCard .rating {
-    color: var(--accent);
-    font-weight: 700;
-}
-
-.profileViewport {
-    display: flex;
-    flex-direction: column;
-    width: 100%;
-    min-height: 96vh;
-    padding: 2em;
-    box-sizing: border-box;
-}
-
-.profileInfo {
-    background: var(--bg-card);
-    color: var(--text-primary);
-    border: 1px solid var(--border);
-    border-radius: var(--card-radius);
-    overflow: hidden;
-    padding: 2em;
-    display: flex;
-    margin-bottom: 2em;
-}
-
-.profileInfo h1{
-    margin: 0;
-}
-
-.profileInfo img{
-    width: 10rem;
-    margin-right: 5em;
-}
-.profileContent h1{
-    padding-left: 1em;
-}
-.profileContent{
-    display: flex;
-    flex: 1;
-    background-color: cyan;
-    border-radius: var(--card-radius);
-    border: 1px solid var(--border);
-    background: var(--bg-main);
-    width: 100%;
-
-}
-#sideBar{
-    background: var(--bg-card);
-    color: var(--text-primary);
-    border: 1px solid var(--border);
-    border-radius: var(--card-radius);
-    overflow: hidden;
-    padding: 2em;
-    display: flex;
-    margin-left: auto;
-    width: 20em;
-    align-self: stretch;
-}
+/* ---------- Navbar ---------- */
 
 #nav {
     display: flex;
     align-items: center;
     width: 100%;
     gap: 1.5em;
-    margin-bottom: 2em;
 }
 
 #nav input {
@@ -204,4 +93,268 @@ body {
 
 .navButtons button:active {
     transform: translateY(0);
+}
+
+/* ---------- Game grid ---------- */
+
+.displayGames {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, 15rem);
+    justify-content: space-between;
+    gap: 1em;
+}
+
+/* ---------- Game card ---------- */
+
+.gameCard {
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    overflow: visible; /* lets the dropdown extend past the card edge */
+    width: 15rem;
+    background: var(--bg-card);
+    color: var(--text-primary);
+    border: 1px solid var(--border);
+    border-radius: var(--card-radius);
+    transition: border-color var(--transition),
+                background var(--transition),
+                box-shadow var(--transition);
+}
+
+.gameCard:hover {
+    border-color: var(--border-hover);
+    background: var(--bg-card-hover);
+    box-shadow: 0 8px 25px var(--accent-glow);
+}
+
+.gameCard img {
+    width: 100%;
+    height: 12rem;
+    object-fit: cover;
+    /* overflow is visible, so round the top corners on the image itself */
+    border-radius: var(--card-radius) var(--card-radius) 0 0;
+}
+
+.gameCard h2 {
+    margin: 0;
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: var(--text-primary);
+}
+
+.gameCard p {
+    margin: 0;
+    font-size: 1rem;
+    color: var(--text-secondary);
+}
+
+.gameCard .rating {
+    color: var(--accent);
+    font-weight: 700;
+}
+
+.gameCardInfo {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+    position: relative; /* anchor for .gameMenu */
+    width: 100%;
+    min-width: 0;
+    height: 145px;
+    padding: 12px 12px 50px;
+    box-sizing: border-box;
+}
+
+.gameCardInfo h2 {
+    flex-shrink: 0;
+    width: 100%;
+    margin: 0;
+    line-height: 1.2;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    overflow-wrap: anywhere;
+}
+.gameCardBottom {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 10px;
+}
+
+.gameStatus {
+    color: var(--accent);
+    font-size: 14px;
+    font-weight: 600;
+}
+
+/* ---------- Game card menu ---------- */
+
+.gameMenu {
+    position: absolute;
+    bottom: 10px;
+    right: 10px;
+}
+
+.menuButton {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    padding: 0;
+    background: transparent;
+    border: none;
+    border-radius: 6px;
+    color: var(--text-secondary);
+    font-size: 25px;
+    font-weight: 700;
+    line-height: 1;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.menuButton:hover {
+    background: var(--bg-card-hover);
+    color: var(--accent);
+}
+
+.gameDropdown {
+    position: absolute;
+    bottom: 40px;
+    right: 0;
+    z-index: 10;
+    display: flex;
+    flex-direction: column;
+    width: 145px;
+    padding: 5px;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.5);
+    animation: dropdownAppear 0.15s ease;
+}
+
+.gameDropdown button {
+    padding: 9px 10px;
+    background: transparent;
+    border: none;
+    border-radius: 5px;
+    color: var(--text-secondary);
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 16px;
+    font-weight: 600;
+    text-align: left;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.gameDropdown button:hover {
+    background: var(--bg-card-hover);
+    color: var(--accent);
+}
+
+@keyframes dropdownAppear {
+    from {
+        opacity: 0;
+        transform: translateY(5px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ---------- Profile page ---------- */
+
+.profileViewport {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    min-height: 100vh;
+    padding: 2em;
+    box-sizing: border-box;
+}
+
+/* Shared card look for the profile header and the sidebar */
+.profileInfo,
+#sideBar {
+    display: flex;
+    padding: 2em;
+    overflow: hidden;
+    background: var(--bg-card);
+    color: var(--text-primary);
+    border: 1px solid var(--border);
+    border-radius: var(--card-radius);
+}
+
+.profileInfo {
+    margin-bottom: 2em;
+}
+
+.profileInfo h1 {
+    margin: 0;
+}
+
+.profileInfo img {
+    width: 10rem;
+    margin-right: 5em;
+}
+
+.profileContent {
+    display: flex;
+    flex: 1;
+    width: 100%;
+    background: var(--bg-main);
+    border: 1px solid var(--border);
+    border-radius: var(--card-radius);
+}
+
+#sideBar {
+    width: 20em;
+    margin-left: auto;
+    align-self: stretch;
+}
+
+/* ---------- Favourite games select ---------- */
+
+#favGames {
+    padding: 1em;
+}
+
+#favGames select {
+    appearance: none;
+    -webkit-appearance: none;
+    padding: 10px 40px 10px 15px;
+    background-color: var(--bg-card);
+    /* custom dropdown arrow */
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23A78BFA' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 12px center;
+    color: var(--accent);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 17px;
+    font-weight: 600;
+    cursor: pointer;
+    outline: none;
+    transition: var(--transition);
+}
+
+#favGames select:hover {
+    border-color: var(--border-hover);
+    background-color: var(--bg-card-hover);
+}
+
+#favGames select:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px var(--accent-glow);
+}
+
+#favGames option {
+    background-color: var(--bg-card);
+    color: var(--text-primary);
 }

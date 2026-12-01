@@ -1,36 +1,80 @@
+
+import { useState } from "react";
+
 type Game = {
     id: number;
     name: string;
     rating: number;
     url: string;
     cover: {
-    image_id: string;
-  };
+        image_id: string;
+    };
 };
 
-type CardProp = {
+type CardProps = {
     game: Game;
+    openMenu: number | null;
+    setOpenMenu: React.Dispatch<React.SetStateAction<number | null>>;
 };
 
-export default function Card({ game }: CardProp) {
+export default function Card({ game, openMenu, setOpenMenu }: CardProps) {
+    const [status, setStatus] = useState("");
 
-    const rating = Math.ceil(Number(game.rating))/20
-    console.log(game.name + rating)
+    const isOpen = openMenu === game.id;
+    const rating = game.rating / 20;
 
     return (
         <div className="gameCard">
-{game.cover?.image_id ? (
-    <img
-        src={`https://images.igdb.com/igdb/image/upload/t_cover_big/${game.cover.image_id}.jpg`}
-        alt={game.name}
-    />
-) : (
-    <div className="no-cover">No cover available</div>
-)}        
-<div className="gameCardInfo">
-<h2>{game.name}</h2>
-        <p  className="rating">⭐ {rating.toFixed(1)}</p>
-        </div>
+            {game.cover?.image_id ? (
+                <img
+                    src={`https://images.igdb.com/igdb/image/upload/t_cover_big/${game.cover.image_id}.jpg`}
+                    alt={game.name}
+                />
+            ) : (
+                <div className="no-cover">No cover available</div>
+            )}
+
+            <div className="gameCardInfo">
+                <h2>{game.name}</h2>
+
+                <div className="gameCardBottom">
+                    <p className="rating">⭐ {rating.toFixed(1)}</p>
+
+                    {status && (
+                        <span className="gameStatus">{status}</span>
+                    )}
+                </div>
+            </div>
+            <div className="gameMenu">
+                        <button
+                            className="menuButton"
+                            onClick={(e) => {
+                                e.stopPropagation();
+                                setOpenMenu(isOpen ? null : game.id);
+                            }}
+                        >
+                            ⋮
+                        </button>
+
+                        {isOpen && (
+                            <div
+                                className="gameDropdown"
+                                onClick={e => e.stopPropagation()}
+                            >
+                                {["Finished", "Dropped", "Want To Play"].map(option => (
+                                    <button
+                                        key={option}
+                                        onClick={() => {
+                                            setStatus(option);
+                                            setOpenMenu(null);
+                                        }}
+                                    >
+                                        {option}
+                                    </button>
+                                ))}
+                            </div>
+                        )}
+                    </div>
         </div>
     );
 }

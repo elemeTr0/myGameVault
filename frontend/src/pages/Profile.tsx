@@ -62,30 +62,55 @@ export default function Profile() {
         }
     }, [loading, user, nav]);
 
+    function goHome() {
+        nav("/");
+    }
+
     if (loading) return <p>Loading...</p>;
 
     if (!user) return null;
 
     return (
         <div className="profileViewport">
+            <nav id="nav">
+                <div className="auth-header">
+                    <h1 onClick={goHome} style={{cursor:"pointer"}}>
+                        GAME<span>VAULT</span>
+                    </h1>
+                </div>
+            </nav>
+
             <div className="profileInfo">
                 <img src={userIcon} alt="User profile" />
                 <div>
-                <h1>{user.username}'s Profile</h1>
+                    <h1>{user.username}'s Profile</h1>
 
-                <p>User ID: {user.id}</p>
-                
-                <a style={{"color": "red", "cursor": "pointer" }} onClick={handleLogout}>Log out</a>
+                    <p>User ID: {user.id}</p>
+
+                    <a
+                        style={{ color: "red", cursor: "pointer" }}
+                        onClick={handleLogout}
+                    >
+                        Log out
+                    </a>
                 </div>
             </div>
 
             <div className="profileContent">
                 <div id="favGames">
-                    <h1>Favorite Games</h1>
+                    <select>
+                        <option value="0">
+                            <h1>Finished</h1>
+                        </option>
+                        <option value="1">
+                            <h1>Dropped</h1>
+                        </option>
+                        <option value="2">
+                            <h1>Want To Play</h1>
+                        </option>
+                    </select>
                 </div>
-                <div id="sideBar">
-
-                </div>
+                <div id="sideBar"></div>
             </div>
         </div>
     );
